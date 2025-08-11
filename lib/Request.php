@@ -20,7 +20,7 @@ abstract class Request
      *
      * @return mixed API Request response in requested data format.
      */
-    public static function request($request, $output_format = "xml", $decode_json = false)
+    public static function request($request, $output_format = "xml", $decode_json = false, $additional_headers = array())
     {
         \RESO\RESO::logMessage("Sending request '".$request."' to RESO API.");
 
@@ -52,6 +52,8 @@ abstract class Request
             "Accept: ".$accept,
             "Authorization: Bearer ".$token
         );
+
+        $headers = array_merge($additional_headers, $headers);
 
         // Send request
         $response = $curl->request("get", $url, $headers, null, false);
